@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexiClimb — the word chain that only goes up</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- START SCREEN: title, the twist, the rules, the controls. -->
+  <section id="screen-start" class="screen">
+    <h1 class="title">LexiClimb</h1>
+    <p class="tagline">The word chain that only goes up.</p>
+
+    <div class="rules card">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Spell a word</strong> by clicking adjacent letters on the grid — up, down, sideways or diagonal. Words need at least 3 letters.</li>
+        <li><strong>The twist: every word must be LONGER than the last one.</strong> Your chain climbs 3 → 4 → 5 → 6 … and the points multiplier climbs with it.</li>
+        <li><strong>Stuck?</strong> Press <strong>Bank</strong> to lock in your chain and start a fresh climb at 3 letters — or <strong>Shuffle</strong> the board (3 per game).</li>
+        <li>You have <strong>2 minutes</strong>. Long chains pay the most: a word scores its length × 10 × its place in the chain.</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> mouse to pick letters · <kbd>Enter</kbd> submit · <kbd>Backspace</kbd> undo · <kbd>Esc</kbd> clear · <kbd>B</kbd> bank</p>
+      <p class="twist-note">The wordplay: it is not about one clever word — it is about keeping a climb alive. Do you push for a longer word and a bigger multiplier, or bank now and play safe?</p>
+    </div>
+
+    <button id="btn-start" class="big-btn">Start climbing</button>
+    <p class="fine">A 1,300-word dictionary · 2-minute rounds · no network, no setup</p>
+  </section>
+
+  <!-- PLAY SCREEN -->
+  <section id="screen-play" class="screen" hidden>
+    <header class="hud">
+      <div class="hud-box"><span class="hud-label">Score</span><span id="score" class="hud-num">0</span></div>
+      <div class="hud-box"><span class="hud-label">Chain</span><span id="chain-score" class="hud-num">0</span></div>
+      <div class="hud-box"><span class="hud-label">Time</span><span id="time" class="hud-num">2:00</span></div>
+      <div class="hud-box"><span class="hud-label">Need</span><span id="need-length" class="hud-num small">3+ letters</span></div>
+    </header>
+
+    <div id="grid" class="grid" aria-label="Letter grid"></div>
+
+    <div class="word-line">
+      <span class="word-label">Your word:</span>
+      <span id="current-word" class="current-word">—</span>
+    </div>
+
+    <p id="message" class="message info">Spell a 3+ letter word to start the climb!</p>
+
+    <div class="actions">
+      <button id="btn-submit" class="btn primary">Submit word</button>
+      <button id="btn-undo" class="btn">Undo</button>
+      <button id="btn-clear" class="btn">Clear</button>
+      <button id="btn-bank" class="btn gold">Bank chain</button>
+      <button id="btn-shuffle" class="btn">Shuffle (3)</button>
+      <button id="btn-how" class="btn">How to play</button>
+    </div>
+
+    <div id="howto" class="card howto" hidden>
+      <h2>How to play</h2>
+      <p>Click adjacent letters to spell a word (3+ letters). <strong>Every word must be longer than the last</strong> — the chain climbs 3 → 4 → 5 → 6 … and each word scores length × 10 × its place in the chain. Played letters vanish and new ones drop in. <strong>Bank</strong> locks in your chain and restarts the climb at 3 letters. <strong>Shuffle</strong> (3 per game) redeals the board. 2 minutes on the clock.</p>
+      <button id="btn-how-close" class="btn">Close</button>
+    </div>
+
+    <div class="chain-panel card">
+      <h2>Your climb</h2>
+      <ol id="chain" class="chain"></ol>
+    </div>
+  </section>
+
+  <!-- GAME OVER SCREEN -->
+  <section id="screen-over" class="screen" hidden>
+    <h1 class="title">Time!</h1>
+    <p class="tagline">Your climb is over. How high did you get?</p>
+    <div class="card results">
+      <div class="result-row"><span>Final score</span><strong id="final-score">0</strong></div>
+      <div class="result-row"><span>Words played</span><strong id="final-words">0</strong></div>
+      <div class="result-row"><span>Best word</span><strong id="final-best">—</strong></div>
+      <div class="result-row"><span>Longest chain</span><strong id="final-chain">0</strong></div>
+      <div class="result-row"><span>Climbs banked</span><strong id="final-banks">0</strong></div>
+      <ol id="final-list" class="final-list"></ol>
+    </div>
+    <button id="btn-again" class="big-btn">Climb again</button>
+  </section>
+
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

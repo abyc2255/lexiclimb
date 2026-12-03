@@ -17,7 +17,7 @@ LexiClimb is a small, complete word game you play in a desktop browser. No insta
 ## Rules
 
 - Click adjacent letters (up, down, sideways, diagonal) to spell a word. Each tile once per word.
-- Words need at least 3 letters and must be in the built-in dictionary (1,300+ common English words).
+- Words need at least 3 letters and must be in the built-in dictionary (2,500+ common English words).
 - Each new word must be longer than the previous word in your chain.
 - A word scores length × 10 × its position in the chain (1st word ×1, 2nd ×2, 3rd ×3 …).
 - **Bank** keeps your points and restarts the chain at 3 letters. **Shuffle** redeals the grid (3 per game).
